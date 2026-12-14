@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TelePulse Labs — Open-Source AI Newsroom, Motion & Regional NLP Tooling</title>
+  <meta name="description" content="Open-source developer tools and Claude Code agent skills for multilingual newsrooms, 3D video motion pipelines, embedded Linux networking, and Central Asian NLP." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090f;
+      --surface: rgba(15, 21, 35, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(56, 189, 248, 0.38);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.12), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(129, 140, 248, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 9, 15, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+    .nav a:hover, .nav a:focus-visible { color: var(--text); }
+    .hero { padding: 5.5rem 0 3.5rem; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.85rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 1.4rem;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      line-height: 1.12; letter-spacing: -0.03em;
+      max-width: 19ch; margin-bottom: 1.25rem;
+    }
+    .lead {
+      color: var(--muted); font-size: 1.12rem; max-width: 62ch;
+      margin-bottom: 2rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.72rem 1.25rem; border-radius: 12px;
+      font-weight: 600; font-size: 0.92rem; text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff; border: 1px solid rgba(255,255,255,0.16);
+    }
+    .btn-secondary {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-hi); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem; padding: 1.5rem 0 4.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      transition: border-color 0.25s ease;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .card {
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      }
+      .card:hover { transform: translateY(-4px); }
+    }
+    .card:hover { border-color: var(--border-hi); }
+    .tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .tag {
+      font-size: 0.73rem; font-weight: 600; padding: 0.2rem 0.6rem;
+      border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1;
+    }
+    .tag-go { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+    .tag-ts { color: #a5b4fc; background: rgba(129, 140, 248, 0.14); }
+    .tag-ai { color: var(--emerald); background: rgba(52, 211, 153, 0.12); }
+    .card h2 { font-size: 1.22rem; margin-bottom: 0.55rem; letter-spacing: -0.01em; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 1.35rem; }
+    .card a {
+      color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+    }
+    .card a:hover { text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 3rem; color: var(--muted); font-size: 0.86rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="dot"></span> TelePulse Labs</div>
+      <a id="gh-profile-link" href="https://github.com/GITHUB_USER_PLACEHOLDER">GitHub Organization →</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">Open-Source Infrastructure &amp; Agent Skills</div>
+      <h1>Developer Tooling for Multilingual Media, Motion &amp; Low-Resource NLP</h1>
+      <p class="lead">
+        Lightweight self-hosted engines in Go, TypeScript, and Python—built for independent digital newsrooms,
+        dual-script Uzbek Cyrillic/Latin linguistic pipelines, 3D short-form video compositing, and embedded Linux networking.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/GITHUB_USER_PLACEHOLDER/telepulse">Explore TelePulse Desk</a>
+        <a class="btn btn-secondary" href="https://github.com/GITHUB_USER_PLACEHOLDER/claude-studio-skills">Claude Code Skills Suite</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Open-source repositories">
+      <article class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag tag-ts">React 19 + TypeScript</span>
+            <span class="tag tag-ai">AI Newsroom</span>
+          </div>
+          <h2>TelePulse Editorial Desk</h2>
+          <p>Self-hosted web console for public feed ingestion, covert sponsored-post filtering, fact-preserving Cyrillic-to-Uzbek-Latin adaptation, and scheduled Telegram publishing.</p>
+        </div>
+        <a href="https://github.com/GITHUB_USER_PLACEHOLDER/telepulse">View repository →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag tag-go">Go (Zero-Dep)</span>
+            <span class="tag">MTProto + Bot API</span>
+          </div>
+          <h2>tg-reposter</h2>
+          <p>Single-binary Telegram syndication daemon (&lt;25 MB RAM) with UTF-16 entity-preserving footer sanitization, in-bot userbot pairing, and hybrid 2-tier ad filtering.</p>
+        </div>
+        <a href="https://github.com/GITHUB_USER_PLACEHOLDER/tg-reposter">View repository →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag tag-ai">SKILL.md Standard</span>
+            <span class="tag">Python + OpenCV</span>
+          </div>
+          <h2>claude-studio-skills</h2>
+          <p>Modular Agent Skills pack for Claude Code &amp; Antigravity: 3D Euler homography video motion pipeline, spatial glassmorphism UI, Uzbekistan corporate/media law checklists, and Uzbek Unicode normalizer.</p>
+        </div>
+        <a href="https://github.com/GITHUB_USER_PLACEHOLDER/claude-studio-skills">View repository →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag tag-go">Go + Linux Netfilter</span>
+            <span class="tag">ARM64 / Embedded</span>
+          </div>
+          <h2>uniproxy-accel</h2>
+          <p>Transparent Linux SO_ORIGINAL_DST staggered TCP connection racer (Happy Eyeballs) mitigating SYN packet loss and asymmetric ISP stalls on embedded aarch64 devices.</p>
+        </div>
+        <a href="https://github.com/GITHUB_USER_PLACEHOLDER/uniproxy-accel">View repository →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>MIT Licensed Open-Source Software · TelePulse Labs</span>
+    <span>Built for Central Asian &amp; Global Developer Communities</span>
+  </footer>
+</body>
+</html>
